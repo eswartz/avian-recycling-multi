@@ -22,6 +22,7 @@ bevy = { version = "0.19", default-features = false, features = [
 ] }
 
 avian3d = { git = "https://github.com/Jondolf/avian.git", branch = "main", default-features = false, features = [
+# avian3d = { git = "https://github.com/Jondolf/avian.git", rev = "a0a88b17d4af0c671f2c7bdaabbb8d5065467f75", default-features = false, features = [
 	"3d",
     "default-collider",
 	"collider-from-mesh",

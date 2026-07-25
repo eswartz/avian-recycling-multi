@@ -4,6 +4,7 @@ use avian3d::prelude::*;
 use bevy::camera_controller::free_camera::{FreeCamera, FreeCameraPlugin};
 use bevy::dev_tools::diagnostics_overlay::DiagnosticsOverlay;
 use bevy::diagnostic::{FrameTimeDiagnosticsPlugin, LogDiagnosticsPlugin};
+use bevy::input::common_conditions::input_just_pressed;
 use bevy::mesh::PlaneMeshBuilder;
 use bevy::prelude::*;
 use bevy::winit::WinitSettings;
@@ -41,26 +42,28 @@ fn main() -> AppExit {
     app.insert_state(ProgramState::default())
         .add_systems(Startup, setup)
         .add_systems(OnEnter(ProgramState::InGame), make_world)
+        // .add_systems(
+        //     Update,
+        //     start_scene.run_if(input_just_pressed(KeyCode::Space)),
+        // )
         .add_systems(
             FixedPreUpdate,
             update.run_if(in_state(ProgramState::InGame)),
-        );
+        )
+    ;
 
     app.run()
 }
 
-#[derive(States, Reflect, Default, Debug, Clone, Copy, PartialEq, Eq, Hash)]
-#[states(scoped_entities)]
-#[reflect(State, Default)]
-#[type_path = "game"]
-pub enum ProgramState {
-    #[default]
-    Initializing,
-    InGame,
-    Teardown,
+
+fn start_scene(mut commands: Commands) {
+    commands.set_state(ProgramState::InGame);
 }
 
 fn setup(mut commands: Commands) {
+    // If not set up in Update above...
+    start_scene(commands.reborrow());
+
     commands.spawn(DiagnosticsOverlay::fps());
 
     commands.spawn((
@@ -79,14 +82,23 @@ fn setup(mut commands: Commands) {
             ),
             (
                 Camera3d::default(),
-                Transform::from_translation(Vec3::new(0.0, 15.0, 50.0))
+                Transform::from_translation(Vec3::new(0.0, 25.0, 100.0))
                     .looking_at(Vec3::ZERO, Vec3::Y),
                 FreeCamera::default(),
             )
         ],
     ));
+}
 
-    commands.set_state(ProgramState::InGame);
+#[derive(States, Reflect, Default, Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[states(scoped_entities)]
+#[reflect(State, Default)]
+#[type_path = "game"]
+pub enum ProgramState {
+    #[default]
+    Initializing,
+    InGame,
+    Teardown,
 }
 
 #[derive(Component)]
