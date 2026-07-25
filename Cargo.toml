@@ -1,0 +1,44 @@
+
+[package]
+name = "avian-recycling-multi"
+version = "0.1.0"
+edition = "2024"
+
+# Enable a small amount of optimization in the dev profile.
+[profile.dev]
+opt-level = 1
+debug = "line-tables-only"
+
+[profile.dev.package.wgpu-types]
+debug-assertions = false
+
+
+[dependencies]
+bevy = { version = "0.19", default-features = false, features = [
+    "3d", "ui", "bevy_feathers", "free_camera",
+    "track_location",
+    "bevy_dev_tools",
+    "debug",
+] }
+
+avian3d = { git = "https://github.com/Jondolf/avian.git", branch = "main", default-features = false, features = [
+	"3d",
+    "default-collider",
+	"collider-from-mesh",
+    "parry-f32",
+    "diagnostic_ui",
+    "debug-plugin",
+    "validate",
+    "xpbd_joints",
+    "bevy_scene",
+    "bevy_picking",
+    "bevy_diagnostic",
+] }
+
+test-log = "0.2.18"
+log = { version = "0.4" }
+tracing = { version = "0.1" }
+rustc-hash = "2.1.1"
+
+serde = { version = "1.0", features = ["alloc", "derive", "serde_derive"] }
+rand = { version = "0.10.0" }
